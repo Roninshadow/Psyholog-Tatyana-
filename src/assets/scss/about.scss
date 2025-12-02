@@ -1,0 +1,96 @@
+@use 'variables' as *;
+
+.about {
+	padding: 70px 0;
+	.container {
+		.about-wrapper {
+			display: flex;
+			gap: 126px;
+			@media (max-width: 1024px) {
+				gap: 50px;
+			}
+			@media (max-width: 768px) {
+				flex-direction: column;
+			}
+			.about__content {
+				.about__title {
+					margin-bottom: 20px;
+				}
+				.about__subtitle {
+					margin-bottom: 20px;
+					@include title;
+				}
+				.about__about-list {
+					.about__about-item {
+						@include reg-16;
+						padding-left: 24px;
+						position: relative;
+						&:before {
+							content: '';
+							position: absolute;
+							left: 5px;
+							top: 10px;
+							transform: translate(0, -50%);
+							width: 3px;
+							height: 3px;
+							background: $black;
+						}
+					}
+				}
+				.about__btn {
+					@include main-btn;
+					margin-top: 20px;
+				}
+				.about__subtext {
+					@include reg-16;
+					color: $gray;
+					max-width: 310px;
+					margin-top: 20px;
+				}
+			}
+			div {
+				max-width: 622px;
+				@media (max-width: 1024px) {
+					max-width: 500px;
+				}
+				@media (max-width: 768px) {
+					max-width: none;
+					width: 100%;
+				}
+				.about__image {
+					border-radius: 15px;
+					object-fit: cover;
+					@media (max-width: 1024px) {
+						max-width: 500px;
+					}
+					@media (max-width: 768px) {
+						max-width: none;
+						width: 100%;
+					}
+				}
+
+				.about__sertificats {
+					display: flex;
+					gap: 10px;
+					padding: 10px;
+					margin-top: -115px;
+					.about__sertificat.active {
+						position: fixed;
+						top: 50%;
+						left: 50%;
+						transform: translate(-50%, -50%);
+						.sertificat__image {
+							max-height: 800px;
+						}
+					}
+					.about__sertificat {
+						cursor: pointer;
+						.sertificat__image {
+							border-radius: 10px;
+						}
+					}
+				}
+			}
+		}
+	}
+}

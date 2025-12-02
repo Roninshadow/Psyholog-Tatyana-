@@ -1,0 +1,137 @@
+@use 'variables' as *;
+
+.popUp__record {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border: none;
+	max-width: 530px;
+	width: 100%;
+	background: #fafafa;
+	border-radius: 16px;
+
+	&::backdrop {
+		background: rgba(#000000, 0.7);
+	}
+	.popUp__wrapper {
+		position: relative;
+		padding: 60px;
+		padding-top: 94px;
+		@media (max-width: 480px) {
+			padding: 60px 20px;
+		}
+		svg {
+			position: absolute;
+			top: 60px;
+			right: 60px;
+			cursor: pointer;
+			@media (max-width: 480px) {
+			right: 20px;
+		}
+		}
+		.popUp__record-form {
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+			.popUp__record-input {
+				padding: 15px;
+				background: $white;
+				border-radius: 10px;
+			}
+			.popUp__record-title {
+				@include title;
+				font-size: 16px;
+			}
+			.popUp-title {
+				margin-bottom: 20px;
+			}
+			.popUp__record-checkbox {
+				appearance: none;
+				position: absolute;
+			}
+			.popUp__record-label {
+				padding-left: 30px;
+				position: relative;
+				@include reg-14;
+				color: $gray;
+				cursor: pointer;
+				&::before {
+					content: '';
+					position: absolute;
+					top: 0.5px;
+					left: 2px;
+					border: 1px solid $gray;
+					width: 15px;
+					height: 15px;
+					border-radius: 5px;
+				}
+				&::after {
+					content: '';
+					position: absolute;
+					display: block;
+					width: 3px;
+					height: 5px;
+					border: solid #00e510;
+					border-width: 0 1.5px 1.5px 0;
+					transform: rotate(45deg) translate(1px, -1px);
+					top: 5px;
+					left: 7px;
+					opacity: 0;
+				}
+			}
+			.popUp__record-checkbox:checked + .popUp__record-label::after {
+				opacity: 1;
+			}
+			.WhatsApp {
+				margin-left: 30px;
+			}
+			.popUp__record-btn {
+				@include main-btn;
+				width: 100%;
+				margin-top: 20px;
+			}
+		}
+	}
+}
+
+.popUp__thank {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	border: none;
+	max-width: 530px;
+	width: 100%;
+	background: #fafafa;
+	border-radius: 16px;
+	&::backdrop {
+		background: rgba(#000000, 0.7);
+	}
+	.popUp__wrapper {
+		position: relative;
+		padding: 60px;
+		padding-top: 94px;
+
+		svg {
+			position: absolute;
+			top: 60px;
+			right: 60px;
+			cursor: pointer;
+		}
+		.popUp__thank-form {
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+			.popUp__thank-title {
+				@include title;
+				text-align: center;
+			}
+			.popUp__thank-btn {
+				@include main-btn;
+				width: 100%;
+				margin-top: 20px;
+			}
+		}
+	}
+}

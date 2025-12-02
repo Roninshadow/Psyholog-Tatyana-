@@ -1,0 +1,45 @@
+@use 'variables' as *;
+@use 'sass:meta';
+@use 'reset';
+@use "sass:map";
+body {
+	line-height: 1.4;
+	font-family: "Rubik", sans-serif;
+	font-weight: 500;
+}
+
+@media (-webkit-device-pixel-ratio: 1.25) {
+  /* Стили для 125% масштаба */
+  body { zoom: 0.8; } /* Компенсация */
+}
+
+.scroll-block {
+	overflow: hidden;
+}
+.container {
+	max-width: calc(1264px + 20px * 2);
+	margin: 0 auto;
+	box-sizing: border-box;
+	padding: 0 20px;
+}
+h1 {
+	font-size: 26px;
+	font-weight: 500;
+}
+h2 {
+	font-size: 24px;
+	font-weight: 500;
+}
+
+@include meta.load-css('footer');
+@include meta.load-css('header');
+@include meta.load-css('hero');
+@include meta.load-css('problems');
+@include meta.load-css('procces');
+@include meta.load-css('faq');
+@include meta.load-css('posts');
+@include meta.load-css('about');
+@include meta.load-css('post');
+@include meta.load-css('popUp');
+@include meta.load-css('mobilePannel');
+

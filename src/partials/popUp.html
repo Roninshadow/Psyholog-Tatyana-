@@ -1,0 +1,34 @@
+<dialog class="popUp__record">
+	<div class="popUp__wrapper">
+		<svg width="24" height="24"	>
+			<use xlink:href="assets/svg/sprite.svg#icon-cross"></use>
+		</svg>
+		<form action="" class="popUp__record-form">
+			<p class="popUp__record-title popUp-title">Форма записи на первую встречу</p>
+			<input type="text" required class="popUp__record-input" placeholder="Введите имя" />
+			<input type="text" required id="phone" class="popUp__record-input" placeholder="Введите номер телефона" />
+			<p class="popUp__record-title">Выбери удобный мессенджер для связи</p>
+			<div>
+				<input name="social" checked type="radio" id="Telegram" class="popUp__record-checkbox" />
+				<label for="Telegram" class="popUp__record-label">Telegram</label>
+				<input name="social" type="radio" id="WhatsApp" class="popUp__record-checkbox" />
+				<label for="WhatsApp" class="popUp__record-label WhatsApp">WhatsApp</label>
+				<button type="button" class="popUp__record-btn">Записаться на первую встречу</button>
+			</div>
+		</form>
+	</div>
+</dialog>
+<dialog class="popUp__thank">
+	<div class="popUp__wrapper">
+		<svg width="24" height="24">
+			<use xlink:href="assets/svg/sprite.svg#icon-cross"></use>
+		</svg>
+		<form action="" class="popUp__thank-form">
+			<p class="popUp__thank-title">Благодарю за обращение!</p>
+			<p class="popUp__thank-title">Свяжемся в ближайшее время</p>
+			<div>
+				<button class="popUp__thank-btn">Вернуться на главную</button>
+			</div>
+		</form>
+	</div>
+</dialog>

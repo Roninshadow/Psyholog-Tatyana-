@@ -1,0 +1,20 @@
+@use 'variables' as *;
+
+.mobile__panel {
+	position: fixed;
+	bottom: 20px;
+	left: 0;
+	right: 0;
+	display: none;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	padding: 0 20px;
+	@media (max-width: 768px) {
+		display: flex;
+	}
+	.mobile__btn.record {
+		@include main-btn;
+		width: 100%;
+	}
+}

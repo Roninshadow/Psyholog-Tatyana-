@@ -1,0 +1,117 @@
+@use 'variables' as *;
+
+.problems {
+	padding: 50px 0 70px 0;
+	background: $bg;
+	.container {
+		@media (max-width: 480px) {
+			max-width: calc(1264px + 20px * 2);
+			margin: 0;
+			box-sizing: border-box;
+			padding: 0;
+		}
+		.problems__title {
+			margin-bottom: 50px;
+			font-weight: 500;
+			padding: 0 20px;
+		}
+		.problems__list {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1fr 1fr;
+			gap: 20px;
+			counter-reset: step-counter;
+			@media (max-width: 768px) {
+				grid-template-columns: 1fr 1fr 1fr;
+			}
+			@media (max-width: 480px) {
+				display: none;
+			}
+			.problems__item {
+				background: $white;
+				padding: 25px 15px;
+				padding-top: 80px;
+				position: relative;
+				border-radius: 20px;
+				&::before {
+					counter-increment: step-counter;
+					content: counter(step-counter);
+					position: absolute;
+					top: 25px;
+					left: 15px;
+					background: #f4f6fd;
+					padding: 6px 15px;
+					font-size: 20px;
+					font-weight: 700;
+					color: #adbbd1;
+					border-radius: 10px;
+				}
+				&:hover {
+					outline: 1px solid $main;
+					&::before {
+						background: $counter;
+						color: $white;
+					}
+				}
+			}
+			.problems__item-title {
+				@include med-14;
+			}
+			.problems__item-subtitle {
+				@include reg-14;
+				margin-top: 15px;
+			}
+		}
+	}
+}
+
+.problems-slider.swiper-container {
+	display: none;
+	overflow: hidden;
+	@media (max-width: 480px) {
+		display: block;
+	}
+	.problems__list-slider.swiper-wrapper {
+		counter-reset: step-counter-slider;
+		display: flex;
+		flex-direction: row;
+		padding: 1px 20px;
+
+		.problems__item-slider.swiper-slide {
+			background: $white;
+			padding: 25px 15px;
+			padding-top: 80px;
+			position: relative;
+			border-radius: 20px;
+			min-width: 300px;
+			&::before {
+				counter-increment: step-counter-slider;
+				content: counter(step-counter-slider);
+				position: absolute;
+				top: 25px;
+				left: 15px;
+				background: #f4f6fd;
+
+				padding: 6px 15px;
+				font-size: 20px;
+				font-weight: 700;
+				color: #adbbd1;
+
+				border-radius: 10px;
+			}
+			&:hover {
+				outline: 1px solid $main;
+				&::before {
+					background: $counter;
+					color: $white;
+				}
+			}
+			.problems__item-slider-title {
+				@include med-14;
+			}
+			.problems__item-slider-subtitle {
+				@include reg-14;
+				margin-top: 15px;
+			}
+		}
+	}
+}

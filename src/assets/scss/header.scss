@@ -1,0 +1,150 @@
+@use 'variables' as *;
+.header {
+	padding: 16px 0;
+	border-bottom: 1px solid $gray;
+	position: fixed;
+	top: 0;
+	right: 0;
+	left: 0;
+	background: $white;
+	z-index: 100000;
+	.container {
+		.header-wrapper {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			.header__logo {
+				font-size: 20px;
+				font-weight: 700;
+				color: $main;
+				white-space: nowrap;
+				@media (max-width: 480px) {
+					font-size: 14px;
+				}
+			}
+			.header__social-list {
+				display: flex;
+				gap: 15px;
+				@media (max-width: 1024px) {
+					display: none;
+				}
+				.header__social-link {
+					&:hover {
+						svg {
+							rect {
+								fill: $main;
+							}
+						}
+					}
+				}
+			}
+			.header__nav {
+				@media (max-width: 1024px) {
+					display: none;
+				}
+			}
+		}
+		.header__right-wrapper {
+			display: flex;
+			align-items: center;
+			gap: 22px;
+			.header__btn {
+				@include main-btn;
+				span {
+					@media (max-width: 1024px) {
+						display: none;
+					}
+				}
+				@media (max-width: 480px) {
+					padding: 10px;
+					font-size: 14px;
+				}
+			}
+			svg {
+				cursor: pointer;
+				display: none;
+				@media (max-width: 1024px) {
+					display: block;
+				}
+			}
+		}
+		.header__nav-list {
+			display: flex;
+			gap: 20px;
+			.header__nav-link {
+				@include reg-16;
+				color: $gray;
+				font-weight: 300;
+				transition: 0.2s;
+				&:hover {
+					color: $black;
+				}
+			}
+		}
+	}
+}
+
+.burger {
+	border: none;
+	position: fixed;
+	left: 0;
+	right: 0;
+	top: 85px;
+	width: 100%;
+	padding: 70px 20px;
+	background: $bg;
+	z-index: 10000;
+	@media (max-width: 480px) {
+		top: 72px;
+	}
+	&::backdrop {
+		background: none;
+	}
+	&.open {
+		display: flex;
+	}
+	&__nav-list {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		.burger__nav-item {
+			.burger__nav-link {
+				@include reg-16;
+			}
+		}
+	}
+	&__social-list {
+		display: flex;
+		gap: 15px;
+		.burger__social-item {
+			.burger__social-link {
+			}
+			svg {
+			}
+		}
+	}
+	&__phone {
+		@include title;
+	}
+	&__btn {
+		@include main-btn;
+		background: $white;
+		color: $main;
+		max-width: 305px;
+		&:hover {
+			background: $white;
+		}
+	}
+}
+.burger-wrapper {
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+	position: relative;
+	.cross {
+		position: absolute;
+		top: -30px;
+		right: 20px;
+		cursor: pointer;
+	}
+}

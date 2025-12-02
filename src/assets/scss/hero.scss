@@ -1,0 +1,64 @@
+@use 'variables' as *;
+.hero {
+	padding: 70px 0;
+	margin-top: 85px;
+	@media (max-width: 480px) {
+		padding-bottom: 0;
+	}
+	.container {
+		.hero-wrapper {
+			display: flex;
+			gap: 110px;
+			align-items: start;
+			@media (max-width: 768px) {
+				flex-direction: column;
+				gap: 30px;
+				align-items: center;
+			}
+			.hero__content {
+				max-width: 515px;
+				@media (max-width: 768px) {
+				order: 1;
+			}
+				.hero__subtitle {
+					@include title;
+					margin: 24px 0;
+				}
+				.hero__about-list {
+					.hero__about-item {
+						@include reg-16;
+						padding-left: 24px;
+						position: relative;
+						&:before {
+							content: '';
+							position: absolute;
+							left: 5px;
+							top: 50%;
+							transform: translate(0, -50%);
+							width: 3px;
+							height: 3px;
+							background: $black;
+						}
+					}
+				}
+				.hero__btn {
+					@include main-btn;
+					margin-top: 24px;
+				}
+				.hero__subtext {
+					@include reg-16;
+					color: $gray;
+					margin-top: 20px;
+					@media (max-width: 480px) {
+						br {
+							display: none;
+						}
+					}
+				}
+			}
+			.hero__image {
+				border-radius: 15px;
+			}
+		}
+	}
+}

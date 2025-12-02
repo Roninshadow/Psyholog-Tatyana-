@@ -1,0 +1,85 @@
+@use 'variables' as *;
+
+.footer {
+	padding: 40px 0;
+	background: $main;
+	.container {
+		.footer-wrapper {
+			.footer-1lvl {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				@media (max-width: 1024px) {
+					flex-direction: column;
+					align-items: center;
+					gap: 40px;
+				}
+				@media (max-width: 480px) {
+					align-items: flex-start;
+				}
+				.footer__logo {
+					font-size: 20px;
+					font-weight: 600;
+					color: $white;
+				}
+				.footer__nav-list {
+					display: flex;
+					gap: 20px;
+					@media (max-width: 1024px) {
+						flex-direction: column;
+						align-items: center;
+					}
+					@media (max-width: 480px) {
+						align-items: flex-start;
+					}
+					.footer__nav-link {
+						@include reg-16;
+						color: $white;
+					}
+				}
+				.footer__social-list {
+					display: flex;
+					gap: 15px;
+					.footer__social-link {
+						&:hover {
+							svg {
+								rect {
+									fill: $main
+								}
+							}
+						}
+					}
+				}
+				.footer__btn {
+					@include main-btn;
+					background: $white;
+					color: $main;
+				}
+			}
+			.footer-2lvl {
+				display: flex;
+				gap: 14px;
+				margin-top: 50px;
+				@media (max-width: 480px) {
+					flex-direction: column;
+					align-items: flex-start;
+				}
+				.footer__author {
+					background: #046d53;
+					padding: 5px 10px;
+					color: $white;
+					font-size: 14px;
+					font-weight: 400;
+				}
+				.footer__rights {
+					@include reg-16;
+					color: $white;
+				}
+				.footer-polityc {
+					@include reg-16;
+					color: $white;
+				}
+			}
+		}
+	}
+}

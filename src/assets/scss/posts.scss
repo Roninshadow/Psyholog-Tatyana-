@@ -1,0 +1,48 @@
+@use 'variables' as *;
+
+.posts {
+	padding: 70px 0;
+	background: $bg;
+	.container {
+		.posts__title {
+			margin-bottom: 50px;
+		}
+		.posts_list {
+			display: grid;
+			grid-template-columns: 1fr 1fr 1fr;
+			gap: 20px;
+			@media (max-width: 768px) {
+				grid-template-columns: 1fr 1fr;
+			}
+			@media (max-width: 480px) {
+				grid-template-columns: 1fr;
+			}
+			.posts__item {
+				cursor: pointer;
+				.posts__item-image {
+					border-radius: 12px;
+				}
+				.posts__item-title {
+					@include reg-16;
+					margin: 15px 0;
+				}
+				.posts__item-date {
+					padding: 3px 10px;
+					background: $white;
+					@include reg-14;
+					color: $gray;
+					display: inline-block;
+					border-radius: 30px;
+				}
+				&:hover {
+					.posts__item-title {
+						color: $main;
+					}
+					.posts__item-date {
+						color: $main;
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,85 @@
+@use 'variables' as *;
+
+.post {
+  padding: 50px 0;
+	.container {
+		.post__breadcrumbs {
+      display: flex;
+			.post__breadcrumb {
+        color: $gray;
+        @include reg-14;
+        position: relative;
+        &:not(:last-child) {
+          padding-right: 17px;
+          &::before {
+            content: "/";
+            position: absolute;
+            right: 5px;
+            top: 0;
+          }
+        }
+			}
+		}
+		.post__content {
+      max-width: 730px;
+			.post__title {
+        margin: 20px 0;
+			}
+			.post__date {
+        padding: 3px 10px;
+        @include reg-14;
+        color: $gray;
+        margin-bottom: 20px;
+			}
+			.post__image {
+        border-radius: 26px;
+			}
+			.post__paragraph {
+        @include reg-16;
+        margin: 20px 0;
+			}
+			.post__paragraph-list {
+			}
+			.post__paragraph-item {
+				.post__paragraph-title {
+				}
+				.post__paragraph {
+				}
+				.post__paragraph-list-title {
+          @include reg-16;
+				}
+				.post__paragraph-item-list {
+          margin-bottom: 20px;
+          .post__paragraph-item-item {
+            @include reg-16;
+          }
+          .post__paragraph-item-item.list {
+            padding-left: 20px;
+            position: relative;
+            &::before {
+              position: absolute;
+              content: "";
+              left: 7px;
+              top: 9px;
+              width: 4px;
+              height: 4px;
+              background: $black;
+              border-radius: 10px;
+            }
+          }
+				}
+				.post__paragraph-item-list.questions {
+          margin-bottom: 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 22px;
+          margin-top: 22px;
+          .post__paragraph-item-item {
+            @include reg-16;
+
+          }
+				}
+			}
+		}
+	}
+}

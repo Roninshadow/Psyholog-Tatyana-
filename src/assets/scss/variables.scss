@@ -1,0 +1,49 @@
+$bg: #E3ECF6;
+$white: #fff;
+$main: #33568C;
+$black: #2d2d2d;
+$gray: #939393;
+$main20: rgba(#758DED, 0.2);
+$gr1: linear-gradient(90deg, #485389 0%, #384379 100%);
+$gr1-hover: linear-gradient(90deg, #384379 0%, #485389 100%);
+$counter: #ADBBD1;
+
+@mixin title {
+  font-size: 18px;
+  color: $black;
+}
+@mixin reg-16 {
+  font-size: 16px;
+  font-weight: 400;
+  color: $black;
+}
+@mixin med-16 {
+  font-size: 16px;
+  font-weight: 500;
+  color: $black;
+}
+@mixin med-14 {
+  font-size: 14px;
+  color: $black;
+}
+@mixin reg-14 {
+  font-size: 14px;
+  font-weight: 400;
+  color: $black;
+}
+@mixin logo {
+  font-size: 20px;
+  font-weight: 700;
+  
+}
+@mixin main-btn {
+  padding: 15px 30px;
+  color: $white;
+  @include reg-16;
+  color: $white;
+  border-radius: 999px;
+  background: $gr1;
+  &:hover {
+    background: $gr1-hover;
+  }
+}
